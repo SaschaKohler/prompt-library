@@ -23,7 +23,7 @@ class PromptListView(ListView):
             avg_rating=Avg('ratings__score'),
             rating_count=Count('ratings')
         )
-        if self.request.user.is_authenticated:
+        if hasattr(self.request, 'user') and self.request.user.is_authenticated:
             queryset = queryset.annotate(
                 is_favorited=Exists(Favorite.objects.filter(prompt=OuterRef('pk'), user=self.request.user))
             )
@@ -67,7 +67,7 @@ class PromptDetailView(DetailView):
         context['avg_rating'] = prompt.ratings.aggregate(avg=Avg('score'))['avg'] or 0
         context['rating_count'] = prompt.ratings.count()
         context['comments'] = prompt.comments.filter(parent__isnull=True).order_by('-created_at')
-        if self.request.user.is_authenticated:
+        if hasattr(self.request, 'user') and self.request.user.is_authenticated:
             context['user_rating'] = prompt.ratings.filter(user=self.request.user).first()
             context['is_favorited'] = prompt.favorites.filter(user=self.request.user).exists()
         context['rating_form'] = RatingForm()

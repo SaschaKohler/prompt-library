@@ -33,17 +33,29 @@ def update_profile(request):
 class CustomLoginView(LoginView):
     def form_invalid(self, form):
         if self.request.htmx:
-            return self.render_to_response(self.get_context_data(form=form), template='account/login_htmx.html')
+            original_template = self.template_name
+            self.template_name = 'account/login_htmx.html'
+            response = self.render_to_response(self.get_context_data(form=form))
+            self.template_name = original_template
+            return response
         return super().form_invalid(form)
 
 class CustomSignupView(SignupView):
     def form_invalid(self, form):
         if self.request.htmx:
-            return self.render_to_response(self.get_context_data(form=form), template='account/signup_htmx.html')
+            original_template = self.template_name
+            self.template_name = 'account/signup_htmx.html'
+            response = self.render_to_response(self.get_context_data(form=form))
+            self.template_name = original_template
+            return response
         return super().form_invalid(form)
 
 class CustomPasswordResetView(PasswordResetView):
     def form_invalid(self, form):
         if self.request.htmx:
-            return self.render_to_response(self.get_context_data(form=form), template='account/password_reset_htmx.html')
+            original_template = self.template_name
+            self.template_name = 'account/password_reset_htmx.html'
+            response = self.render_to_response(self.get_context_data(form=form))
+            self.template_name = original_template
+            return response
         return super().form_invalid(form)

@@ -1,6 +1,6 @@
 import pytest
 from django.test import TestCase, RequestFactory
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, AnonymousUser
 from categories.models import Category
 from prompts.models import Prompt, Rating
 from .views import HomeView
@@ -76,6 +76,7 @@ class PromptListViewTest(TestCase):
         request = self.factory.get('/prompts/')
         view = PromptListView()
         view.request = request
+        view.kwargs = {}
         view.object_list = view.get_queryset()
         context = view.get_context_data()
         self.assertIn('search', context)
