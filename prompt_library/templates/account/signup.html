@@ -1,65 +1,191 @@
-{% extends "base.html" %}
-{% load socialaccount %}
-
-{% block title %}Sign Up - {{ block.super }}{% endblock %}
-
-{% block content %}
-<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
-    <h2 class="text-2xl font-bold mb-6 text-center">Sign Up</h2>
-
-    {% if form.errors %}
-    <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-        {% for field in form %}
-            {% for error in field.errors %}
-                <p>{{ error }}</p>
-            {% endfor %}
-        {% endfor %}
-        {% if form.non_field_errors %}
-            {% for error in form.non_field_errors %}
-                <p>{{ error }}</p>
-            {% endfor %}
-        {% endif %}
-    </div>
-    {% endif %}
-
-    <div id="signup-form">
-    <form method="post" hx-post="{% url 'account_signup' %}" hx-target="#signup-form" hx-swap="outerHTML">
-        {% csrf_token %}
-        <div class="mb-4">
-            <label for="{{ form.email.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
-            <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}" value="{{ form.email.value|default_if_none:'' }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-        </div>
-        <div class="mb-4">
-            <label for="{{ form.password1.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
-            <input type="password" name="{{ form.password1.name }}" id="{{ form.password1.id_for_label }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
-        </div>
-        <div class="mb-6">
-            <label for="{{ form.password2.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">Confirm Password</label>
-            <input type="password" name="{{ form.password2.name }}" id="{{ form.password2.id_for_label }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" required>
-        </div>
-        <div class="flex items-center justify-between">
-            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
-                Sign Up
-            </button>
-        </div>
-    </form>
-    </div>
-
-    <div class="mt-6 text-center">
-        <p class="text-gray-600">Already have an account? <a href="{% url 'account_login' %}" class="text-blue-500 hover:text-blue-800">Login</a></p>
-    </div>
-
-    {% if socialaccount.providers %}
-    <div class="mt-6">
-        <p class="text-center text-gray-600 mb-4">Or sign up with</p>
-        <div class="flex justify-center space-x-4">
-            {% for provider in socialaccount.providers %}
-            <a href="{% provider_login_url provider.id %}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded">
-                {{ provider.name }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - PromptHUB</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'prompt_library/css/styles.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-bg-dark dark:via-surface-dark dark:to-bg-dark">
+    <!-- Simple Header -->
+    <header class="absolute top-0 left-0 right-0 p-6">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            <a href="{% url 'home' %}" class="flex items-center space-x-2 text-2xl font-bold text-text-light dark:text-text-dark hover:text-link-light dark:hover:text-link-dark transition">
+                <span>🚀</span>
+                <span>PromptHUB</span>
             </a>
-            {% endfor %}
+            <a href="{% url 'home' %}" class="text-text-secondary-light dark:text-text-secondary-dark hover:text-link-light dark:hover:text-link-dark transition">
+                ← Back to Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Sign Up Form -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Header -->
+            <div class="text-center">
+                <h2 class="heading-2 mb-2">Create your account</h2>
+                <p class="body-base text-text-secondary-light dark:text-text-secondary-dark">
+                    Join the AI Prompt Library community
+                </p>
+            </div>
+
+            <!-- Error Messages -->
+            {% if form.errors %}
+            <div class="card bg-danger/10 border-danger/20">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-danger" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-danger">
+                            There were errors with your submission:
+                        </h3>
+                        <div class="mt-2 text-sm text-danger">
+                            <ul role="list" class="list-disc pl-5 space-y-1">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                                {% if form.non_field_errors %}
+                                    {% for error in form.non_field_errors %}
+                                        <li>{{ error }}</li>
+                                    {% endfor %}
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Sign Up Form Card -->
+            <div id="signup-form" class="card shadow-xl">
+                <form method="post" class="space-y-6">
+                    {% csrf_token %}
+                    
+                    <!-- Email Field -->
+                    <div>
+                        <label for="{{ form.email.id_for_label }}" class="form-label">
+                            Email address
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-text-secondary-light dark:text-text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                                </svg>
+                            </div>
+                            <input 
+                                type="email" 
+                                name="{{ form.email.name }}" 
+                                id="{{ form.email.id_for_label }}" 
+                                value="{{ form.email.value|default_if_none:'' }}" 
+                                class="form-input pl-10" 
+                                placeholder="Enter your email" 
+                                required>
+                        </div>
+                        {% if form.email.help_text %}
+                        <p class="form-help">{{ form.email.help_text }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <label for="{{ form.password1.id_for_label }}" class="form-label">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-text-secondary-light dark:text-text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <input 
+                                type="password" 
+                                name="{{ form.password1.name }}" 
+                                id="{{ form.password1.id_for_label }}" 
+                                class="form-input pl-10" 
+                                placeholder="Create a password" 
+                                required>
+                        </div>
+                        {% if form.password1.help_text %}
+                        <p class="form-help">{{ form.password1.help_text }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div>
+                        <label for="{{ form.password2.id_for_label }}" class="form-label">
+                            Confirm Password
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-text-secondary-light dark:text-text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <input 
+                                type="password" 
+                                name="{{ form.password2.name }}" 
+                                id="{{ form.password2.id_for_label }}" 
+                                class="form-input pl-10" 
+                                placeholder="Confirm your password" 
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div>
+                        <button type="submit" class="btn-primary w-full shadow-lg hover:shadow-xl">
+                            <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                            </svg>
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-border-light dark:border-border-dark"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-surface-light dark:bg-surface-dark text-text-secondary-light dark:text-text-secondary-dark">
+                                Already have an account?
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Login Link -->
+                    <div class="mt-6">
+                        <a href="{% url 'account_login' %}" class="btn-secondary w-full">
+                            Sign in instead
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms Notice -->
+            <p class="text-center text-xs text-text-secondary-light dark:text-text-secondary-dark">
+                By creating an account, you agree to our 
+                <a href="#" class="text-link-light dark:text-link-dark hover:underline">Terms of Service</a> 
+                and 
+                <a href="#" class="text-link-light dark:text-link-dark hover:underline">Privacy Policy</a>
+            </p>
         </div>
     </div>
-    {% endif %}
-</div>
-{% endblock %}
+
+    <script src="{% static 'prompt_library/js/theme.js' %}"></script>
+</body>
+</html>

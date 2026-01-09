@@ -3,84 +3,195 @@
 {% block title %}Home - PromptHUB{% endblock %}
 
 {% block content %}
-<div class="text-center section-spacing py-12 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-surface-dark dark:to-bg-dark rounded-lg">
-    <h1 class="heading-1">Welcome to PromptHUB</h1>
-    <p class="text-xl mb-8 text-text-light dark:text-text-dark max-w-2xl mx-auto">
-        Discover, share, and rate AI prompts for every use case.
-    </p>
-    <a href="{% url 'prompt_list' %}" class="btn-primary text-lg px-8 py-3">Browse Prompts</a>
+<!-- Hero Section -->
+<div class="gradient-primary section-spacing py-16 px-6 rounded-xl shadow-lg fade-in">
+    <div class="container-medium text-center">
+        <div class="mb-6">
+            <span class="inline-block text-6xl mb-4 animate-bounce-subtle">🚀</span>
+        </div>
+        <h1 class="heading-1 mb-4">
+            Welcome to <span class="text-link-light dark:text-link-dark">PromptHUB</span>
+        </h1>
+        <p class="body-large mb-8 text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto">
+            Discover, share, and rate AI prompts for every use case. Join our community of creators building the future of AI interactions.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="{% url 'prompt_list' %}" class="btn-primary btn-lg shadow-lg hover:shadow-xl">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                Browse Prompts
+            </a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'prompt_create' %}" class="btn-success btn-lg shadow-lg hover:shadow-xl">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Create Prompt
+                </a>
+            {% else %}
+                <a href="{% url 'account_signup' %}" class="btn-secondary btn-lg">
+                    Get Started Free
+                </a>
+            {% endif %}
+        </div>
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mt-12 max-w-2xl mx-auto">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-link-light dark:text-link-dark">1,000+</div>
+                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Prompts</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-success">500+</div>
+                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Users</div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-warning">50+</div>
+                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Categories</div>
+            </div>
+        </div>
+    </div>
 </div>
 
+<!-- Featured Prompts Section -->
 <section class="section-spacing">
-    <h2 class="heading-2">Featured Prompts</h2>
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="heading-2 mb-0">✨ Featured Prompts</h2>
+        <a href="{% url 'prompt_list' %}" class="text-link-light dark:text-link-dark hover:underline text-sm font-medium">
+            View all →
+        </a>
+    </div>
+    
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for prompt in featured_prompts %}
-        <div class="card-interactive">
-            <h3 class="heading-4 mb-2">
-                <a href="{% url 'prompt_detail' prompt.pk %}" class="text-link-light dark:text-link-dark hover:underline transition">
-                    {{ prompt.title }}
-                </a>
-            </h3>
-            <p class="text-text-light dark:text-text-dark mb-4 text-sm line-clamp-3">
-                {{ prompt.description|truncatechars:100 }}
+        <div class="card-hover-lift group">
+            <div class="flex items-start justify-between mb-3">
+                <h3 class="heading-4 mb-0 flex-1">
+                    <a href="{% url 'prompt_detail' prompt.pk %}" class="text-link-light dark:text-link-dark hover:underline transition">
+                        {{ prompt.title }}
+                    </a>
+                </h3>
+                {% if user.is_authenticated %}
+                <button
+                    hx-post="{% url 'toggle_favorite' prompt.pk %}"
+                    hx-swap="outerHTML"
+                    class="text-2xl transition-all duration-200 {% if prompt.is_favorited %}text-danger scale-110{% else %}text-neutral-400 hover:text-danger hover:scale-110{% endif %}">
+                    ♥
+                </button>
+                {% endif %}
+            </div>
+            
+            <p class="body-small text-text-secondary-light dark:text-text-secondary-dark mb-4 line-clamp-3">
+                {{ prompt.description|truncatechars:120 }}
             </p>
-            <div class="flex justify-between items-center mb-4 text-sm">
-                <span class="text-text-secondary-light dark:text-text-secondary-dark">
-                    By {{ prompt.author.username }}
-                </span>
+            
+            <div class="flex items-center justify-between text-sm mb-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-link-light/10 dark:bg-link-dark/10 flex items-center justify-center">
+                        <span class="text-xs font-medium text-link-light dark:text-link-dark">
+                            {{ prompt.author.username|first|upper }}
+                        </span>
+                    </div>
+                    <span class="text-text-secondary-light dark:text-text-secondary-dark">
+                        {{ prompt.author.username }}
+                    </span>
+                </div>
                 {% if prompt.avg_rating %}
-                <div class="flex items-center text-text-light dark:text-text-dark">
-                    <svg class="w-4 h-4 text-warning mr-1" fill="currentColor" viewBox="0 0 20 20">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 text-warning" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                     </svg>
-                    <span class="font-medium">{{ prompt.avg_rating|floatformat:1 }}</span>
+                    <span class="ml-1 font-medium text-text-light dark:text-text-dark">{{ prompt.avg_rating|floatformat:1 }}</span>
                 </div>
                 {% endif %}
             </div>
-            <div class="flex flex-wrap gap-2">
-                {% for category in prompt.categories.all %}
-                <span class="badge-success">{{ category.name }}</span>
+            
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-border-light dark:border-border-dark">
+                {% for category in prompt.categories.all|slice:":3" %}
+                <span class="badge-info">{{ category.name }}</span>
                 {% endfor %}
+                {% if prompt.categories.count > 3 %}
+                <span class="badge-info">+{{ prompt.categories.count|add:"-3" }}</span>
+                {% endif %}
             </div>
         </div>
         {% empty %}
-        <div class="col-span-full text-center py-12">
-            <p class="text-text-light dark:text-text-dark">No featured prompts available yet.</p>
+        <div class="col-span-full empty-state">
+            <div class="empty-state-icon">
+                <svg class="w-12 h-12 text-text-secondary-light dark:text-text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+            </div>
+            <h3 class="heading-3">No featured prompts yet</h3>
+            <p class="body-base text-text-secondary-light dark:text-text-secondary-dark mb-6">
+                Be the first to create an amazing prompt!
+            </p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'prompt_create' %}" class="btn-primary">
+                    Create Your First Prompt
+                </a>
+            {% else %}
+                <a href="{% url 'account_signup' %}" class="btn-primary">
+                    Sign Up to Create Prompts
+                </a>
+            {% endif %}
         </div>
         {% endfor %}
     </div>
 </section>
 
-<section class="card">
-    <h2 class="heading-2">Get Started</h2>
+<!-- How It Works Section -->
+<section class="card section-spacing">
+    <h2 class="heading-2 text-center mb-8">🎯 How It Works</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center">
-            <div class="w-16 h-16 bg-link-light dark:bg-link-dark rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl transition-transform hover:scale-110">
+        <div class="text-center group">
+            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg group-hover:scale-110 transition-transform duration-200">
                 🔍
             </div>
             <h3 class="heading-4">Discover</h3>
-            <p class="text-text-light dark:text-text-dark text-sm">
-                Find prompts tailored to your needs across various categories.
+            <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
+                Browse through thousands of AI prompts across various categories. Find exactly what you need with powerful search and filters.
             </p>
         </div>
-        <div class="text-center">
-            <div class="w-16 h-16 bg-success rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl transition-transform hover:scale-110">
-                ➕
+        <div class="text-center group">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg group-hover:scale-110 transition-transform duration-200">
+                ✍️
             </div>
-            <h3 class="heading-4">Share</h3>
-            <p class="text-text-light dark:text-text-dark text-sm">
-                Contribute your own prompts to help the community grow.
+            <h3 class="heading-4">Create & Share</h3>
+            <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
+                Contribute your own prompts to help the community grow. Share your expertise and get recognized for your contributions.
             </p>
         </div>
-        <div class="text-center">
-            <div class="w-16 h-16 bg-warning rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl transition-transform hover:scale-110">
+        <div class="text-center group">
+            <div class="w-20 h-20 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg group-hover:scale-110 transition-transform duration-200">
                 ⭐
             </div>
-            <h3 class="heading-4">Rate</h3>
-            <p class="text-text-light dark:text-text-dark text-sm">
-                Rate and comment on prompts to help others find the best ones.
+            <h3 class="heading-4">Rate & Review</h3>
+            <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
+                Rate and comment on prompts to help others discover the best ones. Build your reputation as a trusted community member.
             </p>
         </div>
     </div>
 </section>
+
+<!-- CTA Section -->
+{% if not user.is_authenticated %}
+<section class="card bg-gradient-to-br from-link-light/10 to-link-dark/10 dark:from-link-dark/20 dark:to-link-light/10 border-2 border-link-light/20 dark:border-link-dark/20">
+    <div class="text-center">
+        <h2 class="heading-2 mb-4">Ready to Get Started?</h2>
+        <p class="body-large text-text-secondary-light dark:text-text-secondary-dark mb-6 max-w-2xl mx-auto">
+            Join our community of AI enthusiasts and start discovering amazing prompts today. It's free!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'account_signup' %}" class="btn-primary btn-lg">
+                Sign Up Now
+            </a>
+            <a href="{% url 'prompt_list' %}" class="btn-secondary btn-lg">
+                Explore Prompts
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
 {% endblock %}
