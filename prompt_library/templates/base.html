@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Prompt Library{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-900">
+                        <a href="{% url 'home' %}" class="hover:text-blue-600">Prompt Library</a>
+                    </h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="{% url 'home' %}" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="{% url 'prompt_list' %}" class="text-gray-700 hover:text-blue-600">Prompts</a>
+                    <a href="{% url 'category_list' %}" class="text-gray-700 hover:text-blue-600">Categories</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}" class="text-gray-700 hover:text-blue-600">Profile</a>
+                        <a href="{% url 'account_logout' %}" class="text-gray-700 hover:text-blue-600">Logout</a>
+                    {% else %}
+                        <a href="{% url 'account_login' %}" class="text-gray-700 hover:text-blue-600">Login</a>
+                    {% endif %}
+                </nav>
+                <div class="md:hidden">
+                    <button @click="open = !open" class="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600">
+                        <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+                            <path x-show="!open" fill-rule="evenodd" d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"></path>
+                            <path x-show="open" fill-rule="evenodd" d="M18.278 16.864a1 1 0 0 1-1.414-1.414l1.414-1.414-1.414-1.414a1 1 0 0 1 1.414-1.414l1.414 1.414 1.414-1.414a1 1 0 0 1 1.414 1.414l-1.414 1.414 1.414 1.414a1 1 0 0 1-1.414 1.414l-1.414-1.414-1.414 1.414z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div x-show="open" class="md:hidden">
+                <nav class="px-2 pt-2 pb-4 space-y-1">
+                    <a href="{% url 'home' %}" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="{% url 'prompt_list' %}" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600">Prompts</a>
+                    <a href="{% url 'category_list' %}" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600">Categories</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600">Profile</a>
+                        <a href="{% url 'account_logout' %}" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600">Logout</a>
+                    {% else %}
+                        <a href="{% url 'account_login' %}" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600">Login</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="{% block main_class %}max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white border-t mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-gray-500">
+                <p>&copy; 2024 Prompt Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

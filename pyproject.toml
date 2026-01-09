@@ -1,0 +1,23 @@
+[project]
+name = "prompt-library"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0.1",
+    "django-allauth>=65.13.1",
+    "django-htmx>=1.27.0",
+    "djangorestframework>=3.16.1",
+    "pillow>=12.1.0",
+    "psycopg2-binary>=2.9.11",
+    "pytest>=9.0.2",
+    "pytest-django>=4.11.1",
+    "pytest-xdist>=3.6.1",
+    "redis>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "prompt_library.settings"
+addopts = "-n auto --tb=short"
+python_files = ["tests.py", "test_*.py"]

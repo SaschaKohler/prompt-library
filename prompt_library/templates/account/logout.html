@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Logout - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">Logout</h2>
+    <p class="mb-6 text-center">Are you sure you want to logout?</p>
+
+    <div id="logout-form">
+    <form method="post" hx-post="{% url 'account_logout' %}" hx-target="#logout-form" hx-swap="outerHTML">
+        {% csrf_token %}
+        <div class="flex items-center justify-between">
+            <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Logout
+            </button>
+            <a href="{% url 'home' %}" class="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800">
+                Cancel
+            </a>
+        </div>
+    </form>
+    </div>
+</div>
+{% endblock %}

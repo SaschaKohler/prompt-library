@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ prompt.title }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Prompt Header -->
+    <div class="bg-white rounded-lg shadow-sm border p-6 mb-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ prompt.title }}</h1>
+        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+            <span>By {{ prompt.author.username }}</span>
+            <span>{{ prompt.created_at|date:"M j, Y" }}</span>
+        </div>
+        {% if prompt.categories.all %}
+        <div class="mb-4">
+            {% for category in prompt.categories.all %}
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-1">{{ category.name }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="prose max-w-none mb-6">
+            <pre class="bg-gray-100 p-4 rounded-md overflow-x-auto">{{ prompt.content }}</pre>
+        </div>
+        {% if prompt.description %}
+        <p class="text-gray-700 mb-4">{{ prompt.description }}</p>
+        {% endif %}
+        {% if prompt.tags %}
+        <div class="mb-4">
+            <strong>Tags:</strong> {{ prompt.tags }}
+        </div>
+        {% endif %}
+
+        <!-- Rating and Favorite -->
+        <div class="flex items-center justify-between border-t pt-4">
+            <div id="rating-display" class="flex items-center">
+                <span class="text-yellow-500 text-lg">★</span>
+                <span class="ml-1 text-lg font-semibold">{{ avg_rating|floatformat:1 }}</span>
+                <span class="ml-1 text-gray-500">({{ rating_count }} ratings)</span>
+            </div>
+            {% if user.is_authenticated %}
+            <div class="flex items-center space-x-4">
+                <!-- Favorite Button -->
+                <button
+                    id="favorite-btn"
+                    hx-post="{% url 'toggle_favorite' prompt.pk %}"
+                    hx-swap="outerHTML"
+                    class="text-2xl {% if is_favorited %}text-red-600{% else %}text-gray-400{% endif %} hover:text-red-600">
+                    ♥
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Rating Form -->
+    {% if user.is_authenticated %}
+    <div class="bg-white rounded-lg shadow-sm border p-6 mb-6">
+        <h2 class="text-xl font-semibold mb-4">Rate this Prompt</h2>
+        <form hx-post="{% url 'rate_prompt' prompt.pk %}" hx-target="#rating-display" hx-swap="innerHTML">
+            {% csrf_token %}
+            <div class="flex items-center space-x-2">
+                {{ rating_form.score }}
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                    Rate
+                </button>
+            </div>
+        </form>
+        {% if user_rating %}
+        <p class="mt-2 text-sm text-gray-600">Your rating: {{ user_rating.score }} stars</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Comments Section -->
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h2 class="text-xl font-semibold mb-4">Comments</h2>
+
+        <!-- Comment Form -->
+        {% if user.is_authenticated %}
+        <form hx-post="{% url 'add_comment' prompt.pk %}" hx-target="#comments-list" hx-swap="beforeend" class="mb-6">
+            {% csrf_token %}
+            <div>
+                {{ comment_form.content }}
+            </div>
+            <button type="submit" class="mt-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                Add Comment
+            </button>
+        </form>
+        {% endif %}
+
+        <!-- Comments List -->
+        <div id="comments-list">
+            {% for comment in comments %}
+            <div class="border-b border-gray-200 pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                            <span class="text-sm font-medium text-gray-700">{{ comment.user.username|first|upper }}</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2">
+                            <h4 class="text-sm font-medium text-gray-900">{{ comment.user.username }}</h4>
+                            <span class="text-sm text-gray-500">{{ comment.created_at|date:"M j, Y g:i A" }}</span>
+                        </div>
+                        <p class="mt-1 text-sm text-gray-700">{{ comment.content }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-gray-500">No comments yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

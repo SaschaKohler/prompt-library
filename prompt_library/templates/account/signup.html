@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block title %}Sign Up - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">Sign Up</h2>
+
+    {% if form.errors %}
+    <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+        {% for field in form %}
+            {% for error in field.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div id="signup-form">
+    <form method="post" hx-post="{% url 'account_signup' %}" hx-target="#signup-form" hx-swap="outerHTML">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label for="{{ form.email.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+            <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}" value="{{ form.email.value|default_if_none:'' }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+        </div>
+        <div class="mb-4">
+            <label for="{{ form.password1.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+            <input type="password" name="{{ form.password1.name }}" id="{{ form.password1.id_for_label }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+        </div>
+        <div class="mb-6">
+            <label for="{{ form.password2.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">Confirm Password</label>
+            <input type="password" name="{{ form.password2.name }}" id="{{ form.password2.id_for_label }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline" required>
+        </div>
+        <div class="flex items-center justify-between">
+            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Sign Up
+            </button>
+        </div>
+    </form>
+    </div>
+
+    <div class="mt-6 text-center">
+        <p class="text-gray-600">Already have an account? <a href="{% url 'account_login' %}" class="text-blue-500 hover:text-blue-800">Login</a></p>
+    </div>
+
+    {% if socialaccount.providers %}
+    <div class="mt-6">
+        <p class="text-center text-gray-600 mb-4">Or sign up with</p>
+        <div class="flex justify-center space-x-4">
+            {% for provider in socialaccount.providers %}
+            <a href="{% provider_login_url provider.id %}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded">
+                {{ provider.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
