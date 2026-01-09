@@ -11,21 +11,30 @@
     {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <header class="fixed top-0 left-0 right-0 bg-bg-light dark:bg-bg-dark border-b border-border-light dark:border-border-dark px-4 py-3 flex items-center justify-between z-50 dark-mode-transition">
+<header class="fixed top-0 left-0 right-0 bg-bg-light dark:bg-bg-dark border-b border-border-light dark:border-border-dark px-4 py-3 flex items-center justify-between z-50 dark-mode-transition">
+    <div class="flex items-center space-x-4">
         <div class="text-xl font-bold text-text-light dark:text-text-dark">
             <a href="{% url 'home' %}" class="hover:text-link-light dark:hover:text-link-dark transition">PromptHUB</a>
         </div>
-        <input type="text" class="px-3 py-2 border border-border-light dark:border-border-dark rounded-md bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark w-64 focus:outline-none focus:ring-2 focus:ring-link-light dark:focus:ring-link-dark" placeholder="Search prompts...">
-        <div class="flex items-center space-x-4">
-            {% if user.is_authenticated %}
-                <a href="{% url 'profile' %}" class="text-link-light dark:text-link-dark hover:underline transition">{{ user.username }}</a>
-                <a href="{% url 'account_logout' %}" class="text-link-light dark:text-link-dark hover:underline transition">Logout</a>
-            {% else %}
-                <a href="{% url 'account_login' %}" class="text-link-light dark:text-link-dark hover:underline transition">Login</a>
-            {% endif %}
-            <button id="theme-toggle" class="cursor-pointer px-2 py-1 rounded-md bg-transparent text-text-light dark:text-text-dark hover:bg-surface-light dark:hover:bg-surface-dark transition">🌙</button>
-        </div>
-    </header>
+    </div>
+
+    <div class="hidden md:block flex-1 max-w-xl mx-8">
+        <input type="text" class="form-input w-full" placeholder="Search prompts...">
+    </div>
+
+    <div class="flex items-center space-x-4">
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="text-link-light dark:text-link-dark hover:underline transition">{{ user.username }}</a>
+            <a href="{% url 'account_logout' %}" class="btn-secondary text-sm">Logout</a>
+        {% else %}
+            <a href="{% url 'account_login' %}" class="btn-primary">Login</a>
+        {% endif %}
+        <button id="theme-toggle" class="p-2 rounded-md hover:bg-surface-light dark:hover:bg-surface-dark transition">
+            <span class="dark:hidden">🌙</span>
+            <span class="hidden dark:inline">☀️</span>
+        </button>
+    </div>
+</header>
 
     <aside class="fixed top-16 left-0 w-48 h-[calc(100vh-4rem)] bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark p-4 overflow-y-auto dark-mode-transition">
         <nav class="space-y-1">
