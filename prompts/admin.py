@@ -4,8 +4,8 @@ from .models import Prompt, Rating, Favorite
 
 
 class PromptAdmin(admin.ModelAdmin):
-    list_display = ('title', 'author', 'created_at')
-    list_filter = ('categories', 'author', 'created_at')
+    list_display = ('title', 'author', 'language', 'created_at')
+    list_filter = ('categories', 'author', 'language', 'created_at')
     search_fields = ('title', 'content')
     filter_horizontal = ('categories',)
 

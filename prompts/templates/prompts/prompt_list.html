@@ -1,15 +1,16 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Prompts - {{ block.super }}{% endblock %}
+{% block title %}{% trans "Prompts" %} - {{ block.super }}{% endblock %}
 
 {% block content %}
 <div class="container-wide">
     <!-- Page Header -->
     <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h1 class="heading-2 mb-2">📝 All Prompts</h1>
+            <h1 class="heading-2 mb-2">📝 {% trans "All Prompts" %}</h1>
             <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
-                Discover and explore AI prompts from our community
+                {% trans "Discover and explore AI prompts from our community" %}
             </p>
         </div>
         {% if user.is_authenticated %}
@@ -17,46 +18,59 @@
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
-            Create New Prompt
+            {% trans "Create New Prompt" %}
         </a>
         {% endif %}
     </div>
 
     <!-- Search and Filter Card -->
     <form method="get" class="card mb-8 fade-in">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             <div>
                 <label for="id_search" class="form-label">
                     <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
-                    Search
+                    {% trans "Search" %}
                 </label>
                 <input type="text" name="search" id="id_search" value="{{ search }}"
-                       placeholder="Search prompts..." class="form-input">
+                       placeholder="{% trans 'Search prompts...' %}" class="form-input">
             </div>
             <div>
                 <label for="id_category" class="form-label">
                     <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                     </svg>
-                    Category
+                    {% trans "Category" %}
                 </label>
                 <input type="text" name="category" id="id_category" value="{{ category_filter }}"
-                       placeholder="Filter by category..." class="form-input">
+                       placeholder="{% trans 'Filter by category...' %}" class="form-input">
+            </div>
+            <div>
+                <label for="id_language" class="form-label">
+                    <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                    </svg>
+                    {% trans "Language" %}
+                </label>
+                <select name="language" id="id_language" class="form-select">
+                    <option value="" {% if not language_filter %}selected{% endif %}>{% trans "All Languages" %}</option>
+                    <option value="en" {% if language_filter == 'en' %}selected{% endif %}>{% trans "English" %}</option>
+                    <option value="de" {% if language_filter == 'de' %}selected{% endif %}>{% trans "German" %}</option>
+                </select>
             </div>
             <div>
                 <label for="id_sort" class="form-label">
                     <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
                     </svg>
-                    Sort by
+                    {% trans "Sort by" %}
                 </label>
                 <select name="sort" id="id_sort" class="form-select">
-                    <option value="created_at" {% if sort == 'created_at' %}selected{% endif %}>Newest First</option>
-                    <option value="title" {% if sort == 'title' %}selected{% endif %}>Title (A-Z)</option>
-                    <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Highest Rated</option>
-                    <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Most Popular</option>
+                    <option value="created_at" {% if sort == 'created_at' %}selected{% endif %}>{% trans "Newest First" %}</option>
+                    <option value="title" {% if sort == 'title' %}selected{% endif %}>{% trans "Title (A-Z)" %}</option>
+                    <option value="rating" {% if sort == 'rating' %}selected{% endif %}>{% trans "Highest Rated" %}</option>
+                    <option value="popular" {% if sort == 'popular' %}selected{% endif %}>{% trans "Most Popular" %}</option>
                 </select>
             </div>
             <div class="flex items-end gap-2">
@@ -64,9 +78,9 @@
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
-                    Search
+                    {% trans "Search" %}
                 </button>
-                {% if search or category_filter or sort %}
+                {% if search or category_filter or language_filter or sort %}
                 <a href="{% url 'prompt_list' %}" class="btn-secondary">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -77,18 +91,23 @@
         </div>
         
         <!-- Active Filters -->
-        {% if search or category_filter %}
+        {% if search or category_filter or language_filter %}
         <div class="mt-4 pt-4 border-t border-border-light dark:border-border-dark">
             <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Active filters:</span>
+                <span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">{% trans "Active filters:" %}</span>
                 {% if search %}
                 <span class="badge-primary badge-lg">
-                    Search: "{{ search }}"
+                    {% trans "Search:" %} "{{ search }}"
                 </span>
                 {% endif %}
                 {% if category_filter %}
                 <span class="badge-primary badge-lg">
-                    Category: "{{ category_filter }}"
+                    {% trans "Category:" %} "{{ category_filter }}"
+                </span>
+                {% endif %}
+                {% if language_filter %}
+                <span class="badge-primary badge-lg">
+                    {% trans "Language:" %} {% if language_filter == 'en' %}{% trans "English" %}{% elif language_filter == 'de' %}{% trans "German" %}{% endif %}
                 </span>
                 {% endif %}
             </div>
@@ -168,12 +187,12 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
             </div>
-            <h3 class="heading-3">No prompts found</h3>
+            <h3 class="heading-3">{% trans "No prompts found" %}</h3>
             <p class="body-base text-text-secondary-light dark:text-text-secondary-dark mb-6">
-                {% if search or category_filter %}
-                    Try adjusting your search or filter criteria.
+                {% if search or category_filter or language_filter %}
+                    {% trans "Try adjusting your search or filter criteria." %}
                 {% else %}
-                    Be the first to create a prompt!
+                    {% trans "Be the first to create a prompt!" %}
                 {% endif %}
             </p>
             {% if user.is_authenticated %}
@@ -181,11 +200,11 @@
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
-                    Create Your First Prompt
+                    {% trans "Create Your First Prompt" %}
                 </a>
             {% else %}
                 <a href="{% url 'account_signup' %}" class="btn-primary">
-                    Sign Up to Create Prompts
+                    {% trans "Sign Up to Create Prompts" %}
                 </a>
             {% endif %}
         </div>
@@ -197,34 +216,34 @@
     <div class="mt-12 flex justify-center">
         <nav class="card-compact inline-flex items-center space-x-2" aria-label="Pagination">
             {% if page_obj.has_previous %}
-            <a href="?page=1{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
+            <a href="?page=1{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if language_filter %}&language={{ language_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
                class="btn-secondary btn-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
                 </svg>
             </a>
-            <a href="?page={{ page_obj.previous_page_number }}{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
+            <a href="?page={{ page_obj.previous_page_number }}{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if language_filter %}&language={{ language_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
                class="btn-secondary btn-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
-                Previous
+                {% trans "Previous" %}
             </a>
             {% endif %}
 
             <span class="px-4 py-2 text-sm font-medium text-text-light dark:text-text-dark">
-                Page <span class="font-bold">{{ page_obj.number }}</span> of <span class="font-bold">{{ paginator.num_pages }}</span>
+                {% trans "Page" %} <span class="font-bold">{{ page_obj.number }}</span> {% trans "of" %} <span class="font-bold">{{ paginator.num_pages }}</span>
             </span>
 
             {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
+            <a href="?page={{ page_obj.next_page_number }}{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if language_filter %}&language={{ language_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
                class="btn-secondary btn-sm">
-                Next
+                {% trans "Next" %}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
-            <a href="?page={{ paginator.num_pages }}{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
+            <a href="?page={{ paginator.num_pages }}{% if search %}&search={{ search }}{% endif %}{% if category_filter %}&category={{ category_filter }}{% endif %}{% if language_filter %}&language={{ language_filter }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
                class="btn-secondary btn-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>

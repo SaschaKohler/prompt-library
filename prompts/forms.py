@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _, ngettext_lazy
 from .models import Prompt, Rating, Favorite
 
 class PromptForm(forms.ModelForm):
@@ -11,21 +12,21 @@ class PromptForm(forms.ModelForm):
         required=False,
         widget=forms.TextInput(attrs={
             'class': 'form-input',
-            'placeholder': 'Enter tags separated by commas'
+            'placeholder': _('Enter tags separated by commas')
         }),
-        help_text='Separate tags with commas'
+        help_text=_('Separate tags with commas')
     )
 
     class Meta:
         model = Prompt
-        fields = ['title', 'description', 'use_case', 'content', 'categories', 'tags']
+        fields = ['title', 'description', 'use_case', 'content', 'categories', 'tags', 'language']
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-input'}),
             'description': forms.TextInput(attrs={'class': 'form-input'}),
             'use_case': forms.Textarea(attrs={
                 'class': 'form-input',
                 'rows': 3,
-                'placeholder': 'Where/when this prompt works best (context, audience, constraints)'
+                'placeholder': _('Where/when this prompt works best (context, audience, constraints)')
             }),
             'content': forms.Textarea(attrs={
                 'class': 'form-input',
@@ -47,7 +48,7 @@ class RatingForm(forms.ModelForm):
         model = Rating
         fields = ['score']
         widgets = {
-            'score': forms.RadioSelect(choices=[(i, f'{i} star{"s" if i > 1 else ""}') for i in range(1, 6)]),
+            'score': forms.RadioSelect(choices=[(1, _('1 star')), (2, _('2 stars')), (3, _('3 stars')), (4, _('4 stars')), (5, _('5 stars'))]),
         }
 
 class FavoriteForm(forms.ModelForm):

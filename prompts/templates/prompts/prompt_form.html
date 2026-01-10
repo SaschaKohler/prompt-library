@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Create Prompt - {{ block.super }}{% endblock %}
+{% block title %}{% trans "Create Prompt" %} - {{ block.super }}{% endblock %}
 
 {% block content %}
 <div class="container-medium section-spacing">
     <div class="max-w-4xl mx-auto">
         <div class="text-center mb-8">
-            <h1 class="heading-2 mb-2">Create New Prompt</h1>
-            <p class="body-base text-text-secondary-light dark:text-text-secondary-dark">Share your creative prompt with the community</p>
+            <h1 class="heading-2 mb-2">{% trans "Create New Prompt" %}</h1>
+            <p class="body-base text-text-secondary-light dark:text-text-secondary-dark">{% trans "Share your creative prompt with the community" %}</p>
         </div>
 
         <div class="card">
@@ -40,7 +41,7 @@
 
                 <div>
                     <label for="{{ form.use_case.id_for_label }}" class="form-label">
-                        Best for / Use case
+                        {% trans "Best for / Use case" %}
                     </label>
                     {{ form.use_case }}
                     {% if form.use_case.errors %}
@@ -89,10 +90,10 @@
 
                 <div class="flex flex-col sm:flex-row sm:justify-end sm:space-x-4 space-y-4 sm:space-y-0">
                     <a href="{% url 'prompt_list' %}" class="btn-secondary">
-                        Cancel
+                        {% trans "Cancel" %}
                     </a>
                     <button type="submit" class="btn-primary">
-                        Create Prompt
+                        {% trans "Create Prompt" %}
                     </button>
                 </div>
             </form>

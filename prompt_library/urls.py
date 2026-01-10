@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.conf.urls.i18n import i18n_patterns
 from .views import HomeView
 from prompts.views import PromptListView, PromptDetailView, PromptCreateView, rate_prompt, toggle_favorite
 from categories.views import CategoryListView
@@ -26,6 +27,7 @@ from accounts.views import CustomLoginView, CustomSignupView, CustomPasswordRese
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('account/', include('accounts.urls')),
     path('accounts/login/', CustomLoginView.as_view(), name='account_login'),
     path('accounts/signup/', CustomSignupView.as_view(), name='account_signup'),

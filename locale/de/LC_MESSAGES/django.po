@@ -1,0 +1,462 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-10 18:59+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/models.py:6 comments/models.py:7 prompts/models.py:30
+#: prompts/models.py:46
+msgid "User"
+msgstr "Benutzer"
+
+#: accounts/models.py:7
+msgid "Bio"
+msgstr "Bio"
+
+#: accounts/models.py:8
+msgid "Avatar"
+msgstr "Avatar"
+
+#: categories/models.py:5
+msgid "Name"
+msgstr "Name"
+
+#: categories/models.py:6 prompts/models.py:8
+msgid "Description"
+msgstr "Beschreibung"
+
+#: categories/models.py:7
+msgid "Parent Category"
+msgstr "Übergeordnete Kategorie"
+
+#: comments/forms.py:10
+msgid "Add a comment..."
+msgstr "Einen Kommentar hinzufügen..."
+
+#: comments/models.py:8 prompts/models.py:31 prompts/models.py:47
+msgid "Prompt"
+msgstr "Prompt"
+
+#: comments/models.py:9 prompts/models.py:11
+msgid "Content"
+msgstr "Inhalt"
+
+#: comments/models.py:10
+msgid "Parent Comment"
+msgstr "Übergeordneter Kommentar"
+
+#: comments/models.py:11 prompts/models.py:16 prompts/models.py:33
+#: prompts/models.py:48
+msgid "Created At"
+msgstr "Erstellt am"
+
+#: prompt_library/templates/base.html:7 prompt_library/templates/base.html:148
+#: prompt_library/templates/home.html:4 prompt_library/templates/home.html:14
+msgid "PromptHUB"
+msgstr "PromptHUB"
+
+#: prompt_library/templates/base.html:46 prompt_library/templates/base.html:134
+#: prompts/templates/prompts/prompt_list.html:37
+msgid "Search prompts..."
+msgstr "Prompts suchen..."
+
+#: prompt_library/templates/base.html:64
+msgid "Logout"
+msgstr "Abmelden"
+
+#: prompt_library/templates/base.html:66
+msgid "Sign Up"
+msgstr "Registrieren"
+
+#: prompt_library/templates/base.html:67
+msgid "Login"
+msgstr "Anmelden"
+
+#: prompt_library/templates/base.html:107 prompt_library/templates/home.html:4
+msgid "Home"
+msgstr "Startseite"
+
+#: prompt_library/templates/base.html:111 prompt_library/templates/home.html:44
+#: prompts/templates/prompts/prompt_list.html:4
+msgid "Prompts"
+msgstr "Prompts"
+
+#: prompt_library/templates/base.html:115 prompt_library/templates/home.html:52
+#: prompts/models.py:13
+msgid "Categories"
+msgstr "Kategorien"
+
+#: prompt_library/templates/base.html:120
+msgid "Profile"
+msgstr "Profil"
+
+#: prompt_library/templates/base.html:124 prompt_library/templates/home.html:31
+#: prompts/templates/prompts/prompt_form.html:4
+#: prompts/templates/prompts/prompt_form.html:96
+msgid "Create Prompt"
+msgstr "Prompt erstellen"
+
+#: prompt_library/templates/base.html:148
+msgid "All rights reserved."
+msgstr "Alle Rechte vorbehalten."
+
+#: prompt_library/templates/base.html:151
+msgid "About"
+msgstr "Über uns"
+
+#: prompt_library/templates/base.html:152
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: prompt_library/templates/base.html:153
+msgid "Terms"
+msgstr "Nutzungsbedingungen"
+
+#: prompt_library/templates/base.html:154
+msgid "Contact"
+msgstr "Kontakt"
+
+#: prompt_library/templates/home.html:14
+msgid "Welcome to"
+msgstr "Willkommen bei"
+
+#: prompt_library/templates/home.html:17
+msgid ""
+"Discover, share, and rate AI prompts for every use case. Join our community "
+"of creators building the future of AI interactions."
+msgstr ""
+"Entdecken, teilen und bewerten Sie AI-Prompts für jeden Anwendungsfall. Treten Sie unserer Community von Kreativen bei, die die Zukunft der AI-Interaktionen gestalten."
+
+#: prompt_library/templates/home.html:24
+msgid "Browse Prompts"
+msgstr "Prompts durchsuchen"
+
+#: prompt_library/templates/home.html:35
+msgid "Get Started Free"
+msgstr "Kostenlos starten"
+
+#: prompt_library/templates/home.html:48
+msgid "Users"
+msgstr "Benutzer"
+
+#: prompt_library/templates/home.html:61
+msgid "Featured Prompts"
+msgstr "Ausgewählte Prompts"
+
+#: prompt_library/templates/home.html:63
+msgid "View all"
+msgstr "Alle anzeigen"
+
+#: prompt_library/templates/home.html:127
+msgid "No featured prompts yet"
+msgstr "Noch keine ausgewählten Prompts"
+
+#: prompt_library/templates/home.html:129
+msgid "Be the first to create an amazing prompt!"
+msgstr "Seien Sie der Erste, der einen fantastischen Prompt erstellt!"
+
+#: prompt_library/templates/home.html:133
+#: prompts/templates/prompts/prompt_list.html:185
+msgid "Create Your First Prompt"
+msgstr "Erstellen Sie Ihren ersten Prompt"
+
+#: prompt_library/templates/home.html:137
+#: prompts/templates/prompts/prompt_list.html:189
+msgid "Sign Up to Create Prompts"
+msgstr "Registrieren Sie sich, um Prompts zu erstellen"
+
+#: prompt_library/templates/home.html:147
+msgid "How It Works"
+msgstr "Wie es funktioniert"
+
+#: prompt_library/templates/home.html:153
+msgid "Discover"
+msgstr "Entdecken"
+
+#: prompt_library/templates/home.html:155
+msgid ""
+"Browse through thousands of AI prompts across various categories. Find "
+"exactly what you need with powerful search and filters."
+msgstr ""
+"Durchsuchen Sie Tausende von AI-Prompts in verschiedenen Kategorien. Finden Sie genau das, was Sie brauchen, mit leistungsstarker Suche und Filtern."
+
+#: prompt_library/templates/home.html:162
+msgid "Create & Share"
+msgstr "Erstellen & Teilen"
+
+#: prompt_library/templates/home.html:164
+msgid ""
+"Contribute your own prompts to help the community grow. Share your expertise "
+"and get recognized for your contributions."
+msgstr ""
+"Tragen Sie Ihre eigenen Prompts bei, um die Community wachsen zu lassen. Teilen Sie Ihr Fachwissen und werden Sie für Ihre Beiträge anerkannt."
+
+#: prompt_library/templates/home.html:171
+msgid "Rate & Review"
+msgstr "Bewerten & Rezension"
+
+#: prompt_library/templates/home.html:173
+msgid ""
+"Rate and comment on prompts to help others discover the best ones. Build "
+"your reputation as a trusted community member."
+msgstr ""
+"Bewerten und kommentieren Sie Prompts, um anderen zu helfen, die besten zu entdecken. Bauen Sie Ihren Ruf als vertrauensvolles Community-Mitglied auf."
+
+#: prompt_library/templates/home.html:183
+msgid "Ready to Get Started?"
+msgstr "Bereit loszulegen?"
+
+#: prompt_library/templates/home.html:185
+msgid ""
+"Join our community of AI enthusiasts and start discovering amazing prompts "
+"today. It's free!"
+msgstr ""
+"Treten Sie unserer Community von AI-Enthusiasten bei und beginnen Sie heute, fantastische Prompts zu entdecken. Es ist kostenlos!"
+
+#: prompt_library/templates/home.html:189
+msgid "Sign Up Now"
+msgstr "Jetzt registrieren"
+
+#: prompt_library/templates/home.html:192
+msgid "Explore Prompts"
+msgstr "Prompts erkunden"
+
+#: prompts/forms.py:15
+msgid "Enter tags separated by commas"
+msgstr "Tags durch Kommas getrennt eingeben"
+
+#: prompts/forms.py:17
+msgid "Separate tags with commas"
+msgstr "Tags mit Kommas trennen"
+
+#: prompts/forms.py:29
+msgid "Where/when this prompt works best (context, audience, constraints)"
+msgstr "Wo/wann dieser Prompt am besten funktioniert (Kontext, Zielgruppe, Einschränkungen)"
+
+#: prompts/forms.py:51
+msgid "1 star"
+msgstr "1 Stern"
+
+#: prompts/forms.py:51
+msgid "2 stars"
+msgstr "2 Sterne"
+
+#: prompts/forms.py:51
+msgid "3 stars"
+msgstr "3 Sterne"
+
+#: prompts/forms.py:51
+msgid "4 stars"
+msgstr "4 Sterne"
+
+#: prompts/forms.py:51
+msgid "5 stars"
+msgstr "5 Sterne"
+
+#: prompts/models.py:7
+msgid "Title"
+msgstr "Titel"
+
+#: prompts/models.py:10
+msgid "Use Case"
+msgstr "Anwendungsfall"
+
+#: prompts/models.py:10
+msgid ""
+"Where/when this prompt is most effective (context, audience, constraints)"
+msgstr ""
+"Wo/wann dieser Prompt am effektivsten ist (Kontext, Zielgruppe, Einschränkungen)"
+
+#: prompts/models.py:12
+msgid "Author"
+msgstr "Autor"
+
+#: prompts/models.py:14
+msgid "Tags"
+msgstr "Tags"
+
+#: prompts/models.py:14
+msgid "Comma-separated tags"
+msgstr "Durch Kommas getrennte Tags"
+
+#: prompts/models.py:15
+msgid "English"
+msgstr "Englisch"
+
+#: prompts/models.py:15
+msgid "German"
+msgstr "Deutsch"
+
+#: prompts/models.py:15
+msgid "Language"
+msgstr "Sprache"
+
+#: prompts/models.py:17
+msgid "Updated At"
+msgstr "Aktualisiert am"
+
+#: prompts/models.py:32
+msgid "Score"
+msgstr "Bewertung"
+
+#: prompts/templates/prompts/prompt_detail.html:12
+msgid "By"
+msgstr "Von"
+
+#: prompts/templates/prompts/prompt_detail.html:28
+msgid "No content available for this prompt."
+msgstr "Für diesen Prompt ist kein Inhalt verfügbar."
+
+#: prompts/templates/prompts/prompt_detail.html:35
+msgid "Best for:"
+msgstr "Am besten für:"
+
+#: prompts/templates/prompts/prompt_detail.html:41
+msgid "Tags:"
+msgstr "Tags:"
+
+#: prompts/templates/prompts/prompt_detail.html:50
+#, python-format
+msgid "%(rating_count)s rating"
+msgid_plural "%(rating_count)s ratings"
+msgstr[0] "%(rating_count)s Bewertung"
+msgstr[1] "%(rating_count)s Bewertungen"
+
+#: prompts/templates/prompts/prompt_detail.html:70
+msgid "Rate this Prompt"
+msgstr "Diesen Prompt bewerten"
+
+#: prompts/templates/prompts/prompt_detail.html:76
+msgid "Rate"
+msgstr "Bewerten"
+
+#: prompts/templates/prompts/prompt_detail.html:81
+#, python-format
+msgid "Your rating: %(score)s star"
+msgid_plural "Your rating: %(score)s stars"
+msgstr[0] "Ihre Bewertung: %(score)s Stern"
+msgstr[1] "Ihre Bewertung: %(score)s Sterne"
+
+#: prompts/templates/prompts/prompt_detail.html:88
+msgid "Comments"
+msgstr "Kommentare"
+
+#: prompts/templates/prompts/prompt_detail.html:98
+msgid "Add Comment"
+msgstr "Kommentar hinzufügen"
+
+#: prompts/templates/prompts/prompt_detail.html:123
+msgid "No comments yet."
+msgstr "Noch keine Kommentare."
+
+#: prompts/templates/prompts/prompt_form.html:10
+#: prompts/templates/prompts/prompt_list.html:21
+msgid "Create New Prompt"
+msgstr "Neuen Prompt erstellen"
+
+#: prompts/templates/prompts/prompt_form.html:11
+msgid "Share your creative prompt with the community"
+msgstr "Teilen Sie Ihren kreativen Prompt mit der Community"
+
+#: prompts/templates/prompts/prompt_form.html:44
+msgid "Best for / Use case"
+msgstr "Am besten für / Anwendungsfall"
+
+#: prompts/templates/prompts/prompt_form.html:93
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: prompts/templates/prompts/prompt_list.html:11
+msgid "All Prompts"
+msgstr "Alle Prompts"
+
+#: prompts/templates/prompts/prompt_list.html:13
+msgid "Discover and explore AI prompts from our community"
+msgstr "Entdecken und erkunden Sie AI-Prompts aus unserer Community"
+
+#: prompts/templates/prompts/prompt_list.html:34
+#: prompts/templates/prompts/prompt_list.html:68
+msgid "Search"
+msgstr "Suchen"
+
+#: prompts/templates/prompts/prompt_list.html:44
+msgid "Category"
+msgstr "Kategorie"
+
+#: prompts/templates/prompts/prompt_list.html:47
+msgid "Filter by category..."
+msgstr "Nach Kategorie filtern..."
+
+#: prompts/templates/prompts/prompt_list.html:54
+msgid "Sort by"
+msgstr "Sortieren nach"
+
+#: prompts/templates/prompts/prompt_list.html:57
+msgid "Newest First"
+msgstr "Neueste zuerst"
+
+#: prompts/templates/prompts/prompt_list.html:58
+msgid "Title (A-Z)"
+msgstr "Titel (A-Z)"
+
+#: prompts/templates/prompts/prompt_list.html:59
+msgid "Highest Rated"
+msgstr "Höchste Bewertung"
+
+#: prompts/templates/prompts/prompt_list.html:60
+msgid "Most Popular"
+msgstr "Beliebteste"
+
+#: prompts/templates/prompts/prompt_list.html:84
+msgid "Active filters:"
+msgstr "Aktive Filter:"
+
+#: prompts/templates/prompts/prompt_list.html:87
+msgid "Search:"
+msgstr "Suche:"
+
+#: prompts/templates/prompts/prompt_list.html:92
+msgid "Category:"
+msgstr "Kategorie:"
+
+#: prompts/templates/prompts/prompt_list.html:172
+msgid "No prompts found"
+msgstr "Keine Prompts gefunden"
+
+#: prompts/templates/prompts/prompt_list.html:175
+msgid "Try adjusting your search or filter criteria."
+msgstr "Versuchen Sie, Ihre Such- oder Filterkriterien anzupassen."
+
+#: prompts/templates/prompts/prompt_list.html:177
+msgid "Be the first to create a prompt!"
+msgstr "Seien Sie der Erste, der einen Prompt erstellt!"
+
+#: prompts/templates/prompts/prompt_list.html:212
+msgid "Previous"
+msgstr "Vorherige"
+
+#: prompts/templates/prompts/prompt_list.html:217
+msgid "Page"
+msgstr "Seite"
+
+#: prompts/templates/prompts/prompt_list.html:217
+msgid "of"
+msgstr "von"
+
+#: prompts/templates/prompts/prompt_list.html:223
+msgid "Next"
+msgstr "Nächste"

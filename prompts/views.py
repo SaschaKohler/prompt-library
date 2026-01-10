@@ -29,6 +29,7 @@ class PromptListView(ListView):
             )
         search = self.request.GET.get('search', '')
         category = self.request.GET.get('category', '')
+        language = self.request.GET.get('language', '')
         sort = self.request.GET.get('sort', 'created_at')
         if search:
             queryset = queryset.filter(
@@ -39,6 +40,8 @@ class PromptListView(ListView):
             )
         if category:
             queryset = queryset.filter(categories__name__icontains=category)
+        if language:
+            queryset = queryset.filter(language=language)
         # Sorting options
         sort_options = {
             'created_at': '-created_at',
@@ -53,6 +56,7 @@ class PromptListView(ListView):
         context = super().get_context_data(**kwargs)
         context['search'] = self.request.GET.get('search', '')
         context['category_filter'] = self.request.GET.get('category', '')
+        context['language_filter'] = self.request.GET.get('language', '')
         context['sort'] = self.request.GET.get('sort', 'created_at')
         return context
 

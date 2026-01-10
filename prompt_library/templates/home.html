@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}Home - PromptHUB{% endblock %}
+{% block title %}{% trans "Home" %} - {% trans "PromptHUB" %}{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
@@ -10,28 +11,28 @@
             <span class="inline-block text-6xl mb-4 animate-bounce-subtle">🚀</span>
         </div>
         <h1 class="heading-1 mb-4">
-            Welcome to <span class="text-link-light dark:text-link-dark">PromptHUB</span>
+            {% trans "Welcome to" %} <span class="text-link-light dark:text-link-dark">{% trans "PromptHUB" %}</span>
         </h1>
         <p class="body-large mb-8 text-text-secondary-light dark:text-text-secondary-dark max-w-2xl mx-auto">
-            Discover, share, and rate AI prompts for every use case. Join our community of creators building the future of AI interactions.
+            {% trans "Discover, share, and rate AI prompts for every use case. Join our community of creators building the future of AI interactions." %}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a href="{% url 'prompt_list' %}" class="btn-primary btn-lg shadow-lg hover:shadow-xl">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
-                Browse Prompts
+                {% trans "Browse Prompts" %}
             </a>
             {% if user.is_authenticated %}
                 <a href="{% url 'prompt_create' %}" class="btn-success btn-lg shadow-lg hover:shadow-xl">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
-                    Create Prompt
+                    {% trans "Create Prompt" %}
                 </a>
             {% else %}
                 <a href="{% url 'account_signup' %}" class="btn-secondary btn-lg">
-                    Get Started Free
+                    {% trans "Get Started Free" %}
                 </a>
             {% endif %}
         </div>
@@ -40,15 +41,15 @@
         <div class="grid grid-cols-3 gap-4 mt-12 max-w-2xl mx-auto">
             <div class="text-center">
                 <div class="text-3xl font-bold text-link-light dark:text-link-dark">1,000+</div>
-                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Prompts</div>
+                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">{% trans "Prompts" %}</div>
             </div>
             <div class="text-center">
                 <div class="text-3xl font-bold text-success">500+</div>
-                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Users</div>
+                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">{% trans "Users" %}</div>
             </div>
             <div class="text-center">
                 <div class="text-3xl font-bold text-warning">50+</div>
-                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Categories</div>
+                <div class="text-sm text-text-secondary-light dark:text-text-secondary-dark">{% trans "Categories" %}</div>
             </div>
         </div>
     </div>
@@ -57,9 +58,9 @@
 <!-- Featured Prompts Section -->
 <section class="section-spacing">
     <div class="flex items-center justify-between mb-6">
-        <h2 class="heading-2 mb-0">✨ Featured Prompts</h2>
+        <h2 class="heading-2 mb-0">✨ {% trans "Featured Prompts" %}</h2>
         <a href="{% url 'prompt_list' %}" class="text-link-light dark:text-link-dark hover:underline text-sm font-medium">
-            View all →
+            {% trans "View all" %} →
         </a>
     </div>
     
@@ -123,17 +124,17 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
             </div>
-            <h3 class="heading-3">No featured prompts yet</h3>
+            <h3 class="heading-3">{% trans "No featured prompts yet" %}</h3>
             <p class="body-base text-text-secondary-light dark:text-text-secondary-dark mb-6">
-                Be the first to create an amazing prompt!
+                {% trans "Be the first to create an amazing prompt!" %}
             </p>
             {% if user.is_authenticated %}
                 <a href="{% url 'prompt_create' %}" class="btn-primary">
-                    Create Your First Prompt
+                    {% trans "Create Your First Prompt" %}
                 </a>
             {% else %}
                 <a href="{% url 'account_signup' %}" class="btn-primary">
-                    Sign Up to Create Prompts
+                    {% trans "Sign Up to Create Prompts" %}
                 </a>
             {% endif %}
         </div>
@@ -143,33 +144,33 @@
 
 <!-- How It Works Section -->
 <section class="card section-spacing">
-    <h2 class="heading-2 text-center mb-8">🎯 How It Works</h2>
+    <h2 class="heading-2 text-center mb-8">🎯 {% trans "How It Works" %}</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="text-center group">
             <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg group-hover:scale-110 transition-transform duration-200">
                 🔍
             </div>
-            <h3 class="heading-4">Discover</h3>
+            <h3 class="heading-4">{% trans "Discover" %}</h3>
             <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
-                Browse through thousands of AI prompts across various categories. Find exactly what you need with powerful search and filters.
+                {% trans "Browse through thousands of AI prompts across various categories. Find exactly what you need with powerful search and filters." %}
             </p>
         </div>
         <div class="text-center group">
             <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg group-hover:scale-110 transition-transform duration-200">
                 ✍️
             </div>
-            <h3 class="heading-4">Create & Share</h3>
+            <h3 class="heading-4">{% trans "Create & Share" %}</h3>
             <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
-                Contribute your own prompts to help the community grow. Share your expertise and get recognized for your contributions.
+                {% trans "Contribute your own prompts to help the community grow. Share your expertise and get recognized for your contributions." %}
             </p>
         </div>
         <div class="text-center group">
             <div class="w-20 h-20 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-3xl shadow-lg group-hover:scale-110 transition-transform duration-200">
                 ⭐
             </div>
-            <h3 class="heading-4">Rate & Review</h3>
+            <h3 class="heading-4">{% trans "Rate & Review" %}</h3>
             <p class="body-small text-text-secondary-light dark:text-text-secondary-dark">
-                Rate and comment on prompts to help others discover the best ones. Build your reputation as a trusted community member.
+                {% trans "Rate and comment on prompts to help others discover the best ones. Build your reputation as a trusted community member." %}
             </p>
         </div>
     </div>
@@ -179,16 +180,16 @@
 {% if not user.is_authenticated %}
 <section class="card bg-gradient-to-br from-link-light/10 to-link-dark/10 dark:from-link-dark/20 dark:to-link-light/10 border-2 border-link-light/20 dark:border-link-dark/20">
     <div class="text-center">
-        <h2 class="heading-2 mb-4">Ready to Get Started?</h2>
+        <h2 class="heading-2 mb-4">{% trans "Ready to Get Started?" %}</h2>
         <p class="body-large text-text-secondary-light dark:text-text-secondary-dark mb-6 max-w-2xl mx-auto">
-            Join our community of AI enthusiasts and start discovering amazing prompts today. It's free!
+            {% trans "Join our community of AI enthusiasts and start discovering amazing prompts today. It's free!" %}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="{% url 'account_signup' %}" class="btn-primary btn-lg">
-                Sign Up Now
+                {% trans "Sign Up Now" %}
             </a>
             <a href="{% url 'prompt_list' %}" class="btn-secondary btn-lg">
-                Explore Prompts
+                {% trans "Explore Prompts" %}
             </a>
         </div>
     </div>

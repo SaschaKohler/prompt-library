@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+{% load i18n %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}PromptHUB{% endblock %}</title>
+    <title>{% block title %}{% trans "PromptHUB" %}{% endblock %}</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'prompt_library/css/styles.css' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,15 +39,16 @@
         
         <!-- Search bar - hidden on mobile, shown on tablet+ -->
         <div class="hidden md:block flex-1 max-w-xl mx-8">
-            <div class="relative">
-                <input 
-                    type="text" 
-                    class="form-input w-full pl-10" 
-                    placeholder="Search prompts...">
+            <form action="{% url 'prompt_list' %}" method="get" class="relative">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-input w-full pl-10"
+                    placeholder="{% trans 'Search prompts...' %}">
                 <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-secondary-light dark:text-text-secondary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
-            </div>
+            </form>
         </div>
         
         <!-- User actions -->
@@ -60,11 +62,21 @@
                     </div>
                     <span class="hidden md:inline">{{ user.username }}</span>
                 </a>
-                <a href="{% url 'account_logout' %}" class="btn-secondary btn-sm">Logout</a>
+                <a href="{% url 'account_logout' %}" class="btn-secondary btn-sm">{% trans "Logout" %}</a>
             {% else %}
-                <a href="{% url 'account_signup' %}" class="btn-secondary btn-sm hidden sm:inline-flex">Sign Up</a>
-                <a href="{% url 'account_login' %}" class="btn-primary btn-sm">Login</a>
+                <a href="{% url 'account_signup' %}" class="btn-secondary btn-sm hidden sm:inline-flex">{% trans "Sign Up" %}</a>
+                <a href="{% url 'account_login' %}" class="btn-primary btn-sm">{% trans "Login" %}</a>
             {% endif %}
+            <!-- Language Switcher -->
+            <form action="{% url 'set_language' %}" method="post" class="inline">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                <select name="language" onchange="this.form.submit()" class="bg-transparent text-text-light dark:text-text-dark border-none outline-none cursor-pointer">
+                    <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>EN</option>
+                    <option value="de" {% if LANGUAGE_CODE == 'de' %}selected{% endif %}>DE</option>
+                </select>
+            </form>
+
             <button id="theme-toggle" class="p-2 rounded-md hover:bg-surface-light dark:hover:bg-surface-dark transition">
                 <span class="dark:hidden text-xl">🌙</span>
                 <span class="hidden dark:inline text-xl">☀️</span>
@@ -93,34 +105,37 @@
         <nav class="space-y-1">
             <a href="{% url 'home' %}" class="block py-2 px-3 text-text-light dark:text-text-dark hover:bg-bg-light dark:hover:bg-bg-dark rounded-md transition flex items-center space-x-2">
                 <span>🏠</span>
-                <span>Home</span>
+                <span>{% trans "Home" %}</span>
             </a>
             <a href="{% url 'prompt_list' %}" class="block py-2 px-3 text-text-light dark:text-text-dark hover:bg-bg-light dark:hover:bg-bg-dark rounded-md transition flex items-center space-x-2">
                 <span>📝</span>
-                <span>Prompts</span>
+                <span>{% trans "Prompts" %}</span>
             </a>
             <a href="{% url 'category_list' %}" class="block py-2 px-3 text-text-light dark:text-text-dark hover:bg-bg-light dark:hover:bg-bg-dark rounded-md transition flex items-center space-x-2">
                 <span>📂</span>
-                <span>Categories</span>
+                <span>{% trans "Categories" %}</span>
             </a>
             {% if user.is_authenticated %}
                 <a href="{% url 'profile' %}" class="block py-2 px-3 text-text-light dark:text-text-dark hover:bg-bg-light dark:hover:bg-bg-dark rounded-md transition flex items-center space-x-2">
                     <span>👤</span>
-                    <span>Profile</span>
+                    <span>{% trans "Profile" %}</span>
                 </a>
                 <a href="{% url 'prompt_create' %}" class="block py-2 px-3 bg-success/10 text-success hover:bg-success/20 rounded-md transition flex items-center space-x-2 font-medium mt-4">
                     <span>➕</span>
-                    <span>Create Prompt</span>
+                    <span>{% trans "Create Prompt" %}</span>
                 </a>
             {% endif %}
         </nav>
 
         <!-- Mobile Search -->
         <div class="md:hidden mt-6 pt-6 border-t border-border-light dark:border-border-dark">
-            <input 
-                type="text" 
-                class="form-input w-full" 
-                placeholder="Search prompts...">
+            <form action="{% url 'prompt_list' %}" method="get">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-input w-full"
+                    placeholder="{% trans 'Search prompts...' %}">
+            </form>
         </div>
     </aside>
 
@@ -134,13 +149,13 @@
         <div class="container-wide">
             <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                 <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">
-                    &copy; 2026 PromptHUB. All rights reserved.
+                    &copy; 2026 {% trans "PromptHUB" %}. {% trans "All rights reserved." %}
                 </p>
                 <div class="flex space-x-6 text-sm">
-                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">About</a>
-                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">Privacy</a>
-                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">Terms</a>
-                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">Contact</a>
+                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">{% trans "About" %}</a>
+                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">{% trans "Privacy" %}</a>
+                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">{% trans "Terms" %}</a>
+                    <a href="#" class="text-link-light dark:text-link-dark hover:underline">{% trans "Contact" %}</a>
                 </div>
             </div>
         </div>

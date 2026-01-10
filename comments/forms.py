@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from .models import Comment
 
 class CommentForm(forms.ModelForm):
@@ -6,5 +7,5 @@ class CommentForm(forms.ModelForm):
         model = Comment
         fields = ['content']
         widgets = {
-            'content': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Add a comment...'}),
+            'content': forms.Textarea(attrs={'rows': 3, 'placeholder': _('Add a comment...')}),
         }

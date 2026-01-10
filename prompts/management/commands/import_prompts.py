@@ -12,6 +12,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('json_file', type=str, help='Path to the JSON file containing prompts')
         parser.add_argument('--author', type=str, default='admin', help='Username of the author for the prompts')
+        parser.add_argument('--language', type=str, default='en', choices=['en', 'de'], help='Language of the prompts (en or de)')
         parser.add_argument(
             '--update-existing',
             action='store_true',
@@ -21,6 +22,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         json_file = options['json_file']
         author_username = options['author']
+        language = options['language']
         update_existing = options['update_existing']
 
         if not os.path.exists(json_file):
@@ -59,6 +61,7 @@ class Command(BaseCommand):
                         'content': content,
                         'author': author,
                         'tags': tags,
+                        'language': language,
                     }
                 )
                 if created:
@@ -73,7 +76,8 @@ class Command(BaseCommand):
                         prompt.use_case = use_case
                         prompt.content = content
                         prompt.tags = tags
-                        prompt.save(update_fields=['description', 'use_case', 'content', 'tags', 'updated_at'])
+                        prompt.language = language
+                        prompt.save(update_fields=['description', 'use_case', 'content', 'tags', 'language', 'updated_at'])
                         self.stdout.write(self.style.SUCCESS(f'Updated prompt: {title}'))
                     else:
                         self.stdout.write(f'Prompt "{title}" already exists, skipping')

@@ -20,6 +20,7 @@ local_settings.py
 
 # Seed data
 prompts_seed_data.json
+prompts_seed_data_de.json
 
 # Kilo Code editor specific
 .kilocode/
