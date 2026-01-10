@@ -32,7 +32,7 @@ def update_profile(request):
 
 class CustomLoginView(LoginView):
     def form_invalid(self, form):
-        if self.request.htmx:
+        if hasattr(self.request, 'htmx') and self.request.htmx:
             original_template = self.template_name
             self.template_name = 'account/login_htmx.html'
             response = self.render_to_response(self.get_context_data(form=form))
@@ -41,8 +41,15 @@ class CustomLoginView(LoginView):
         return super().form_invalid(form)
 
 class CustomSignupView(SignupView):
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Ensure form is unbound on GET requests to prevent premature validation
+        if self.request.method == 'GET':
+            context['form'] = self.get_form_class()()
+        return context
+
     def form_invalid(self, form):
-        if self.request.htmx:
+        if hasattr(self.request, 'htmx') and self.request.htmx:
             original_template = self.template_name
             self.template_name = 'account/signup_htmx.html'
             response = self.render_to_response(self.get_context_data(form=form))
@@ -52,7 +59,7 @@ class CustomSignupView(SignupView):
 
 class CustomPasswordResetView(PasswordResetView):
     def form_invalid(self, form):
-        if self.request.htmx:
+        if hasattr(self.request, 'htmx') and self.request.htmx:
             original_template = self.template_name
             self.template_name = 'account/password_reset_htmx.html'
             response = self.render_to_response(self.get_context_data(form=form))

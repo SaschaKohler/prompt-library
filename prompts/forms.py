@@ -4,20 +4,33 @@ from .models import Prompt, Rating, Favorite
 class PromptForm(forms.ModelForm):
     categories = forms.ModelMultipleChoiceField(
         queryset=None,  # Will be set in __init__
-        widget=forms.CheckboxSelectMultiple,
+        widget=forms.SelectMultiple(attrs={'class': 'form-select'}),
         required=False
     )
     tags = forms.CharField(
         required=False,
-        widget=forms.TextInput(attrs={'placeholder': 'Enter tags separated by commas'}),
+        widget=forms.TextInput(attrs={
+            'class': 'form-input',
+            'placeholder': 'Enter tags separated by commas'
+        }),
         help_text='Separate tags with commas'
     )
 
     class Meta:
         model = Prompt
-        fields = ['title', 'description', 'content', 'categories', 'tags']
+        fields = ['title', 'description', 'use_case', 'content', 'categories', 'tags']
         widgets = {
-            'content': forms.Textarea(attrs={'rows': 10}),
+            'title': forms.TextInput(attrs={'class': 'form-input'}),
+            'description': forms.TextInput(attrs={'class': 'form-input'}),
+            'use_case': forms.Textarea(attrs={
+                'class': 'form-input',
+                'rows': 3,
+                'placeholder': 'Where/when this prompt works best (context, audience, constraints)'
+            }),
+            'content': forms.Textarea(attrs={
+                'class': 'form-input',
+                'rows': 8
+            }),
         }
 
     def __init__(self, *args, **kwargs):

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - PromptHUB</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'prompt_library/css/styles.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-bg-dark dark:via-surface-dark dark:to-bg-dark">
+    <!-- Simple Header -->
+    <header class="absolute top-0 left-0 right-0 p-6">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            <a href="{% url 'home' %}" class="flex items-center space-x-2 text-2xl font-bold text-text-light dark:text-text-dark hover:text-link-light dark:hover:text-link-dark transition">
+                <span>🚀</span>
+                <span>PromptHUB</span>
+            </a>
+            <a href="{% url 'home' %}" class="text-text-secondary-light dark:text-text-secondary-dark hover:text-link-light dark:hover:text-link-dark transition">
+                ← Back to Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Email Verification Sent -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Header -->
+            <div class="text-center">
+                <h2 class="heading-2 mb-2">Verify Your Email Address</h2>
+                <p class="body-base text-text-secondary-light dark:text-text-secondary-dark">
+                    Check your email for a verification link
+                </p>
+            </div>
+
+            <!-- Verification Card -->
+            <div class="card shadow-xl">
+                <div class="text-center">
+                    <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-4">
+                        <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="heading-3 mb-2">Confirmation email sent</h3>
+                    <p class="body-base text-text-secondary-light dark:text-text-secondary-dark mb-4">
+                        We have sent an email to you for verification. Follow the link provided to finalize the signup process.
+                    </p>
+                    <p class="body-small text-text-secondary-light dark:text-text-secondary-dark mb-6">
+                        If you do not see the verification email in your main inbox, check your spam folder. Please contact us if you do not receive the verification email within a few minutes.
+                    </p>
+                    <a href="{% url 'account_login' %}" class="btn-primary">
+                        Back to Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'prompt_library/js/theme.js' %}"></script>
+</body>
+</html>

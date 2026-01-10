@@ -18,5 +18,8 @@ media/
 staticfiles/
 local_settings.py
 
+# Seed data
+prompts_seed_data.json
+
 # Kilo Code editor specific
 .kilocode/

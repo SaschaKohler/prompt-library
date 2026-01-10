@@ -1,3 +1,15 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Prompt, Rating, Favorite
+
+
+class PromptAdmin(admin.ModelAdmin):
+    list_display = ('title', 'author', 'created_at')
+    list_filter = ('categories', 'author', 'created_at')
+    search_fields = ('title', 'content')
+    filter_horizontal = ('categories',)
+
+
+admin.site.register(Prompt, PromptAdmin)
+admin.site.register(Rating)
+admin.site.register(Favorite)

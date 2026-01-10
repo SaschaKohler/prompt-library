@@ -5,6 +5,8 @@ from categories.models import Category
 class Prompt(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
+    # Where/when this prompt is most effective (context, audience, constraints).
+    use_case = models.TextField(blank=True)
     content = models.TextField()
     author = models.ForeignKey(User, on_delete=models.CASCADE)
     categories = models.ManyToManyField(Category, related_name='prompts')

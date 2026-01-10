@@ -18,11 +18,22 @@
             {% endfor %}
         </div>
         {% endif %}
+        <!-- Prompt Content Display -->
+        {% if prompt.content %}
         <div class="prose max-w-none mb-6">
-            <pre class="bg-surface-light dark:bg-surface-dark p-4 rounded-md overflow-x-auto">{{ prompt.content }}</pre>
+            <pre class="bg-surface-light dark:bg-surface-dark p-4 rounded-md overflow-y-auto max-h-96 whitespace-pre-wrap" role="textbox" aria-label="Prompt content">{{ prompt.content|default:"" }}</pre>
         </div>
+        {% else %}
+        <p class="text-text-light dark:text-text-dark italic">No content available for this prompt.</p>
+        {% endif %}
         {% if prompt.description %}
         <p class="text-text-light dark:text-text-dark mb-4">{{ prompt.description }}</p>
+        {% endif %}
+        {% if prompt.use_case %}
+        <div class="mb-4">
+            <strong>Best for:</strong>
+            <div class="text-text-light dark:text-text-dark whitespace-pre-wrap">{{ prompt.use_case }}</div>
+        </div>
         {% endif %}
         {% if prompt.tags %}
         <div class="mb-4">

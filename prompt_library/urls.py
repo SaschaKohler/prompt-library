@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 from .views import HomeView
 from prompts.views import PromptListView, PromptDetailView, PromptCreateView, rate_prompt, toggle_favorite
 from categories.views import CategoryListView
@@ -38,3 +40,6 @@ urlpatterns = [
     path('prompts/<int:prompt_pk>/comment/', add_comment, name='add_comment'),
     path('categories/', CategoryListView.as_view(), name='category_list'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])

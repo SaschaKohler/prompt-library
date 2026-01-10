@@ -37,7 +37,7 @@
             </div>
 
             <!-- Error Messages -->
-            {% if form.errors %}
+            {% if form.errors and request.method == 'POST' %}
             <div class="card bg-danger/10 border-danger/20">
                 <div class="flex">
                     <div class="flex-shrink-0">
@@ -117,9 +117,6 @@
                                 placeholder="Create a password" 
                                 required>
                         </div>
-                        {% if form.password1.help_text %}
-                        <p class="form-help">{{ form.password1.help_text }}</p>
-                        {% endif %}
                     </div>
 
                     <!-- Confirm Password Field -->

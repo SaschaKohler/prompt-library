@@ -3,83 +3,100 @@
 {% block title %}Create Prompt - {{ block.super }}{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl mx-auto">
-    <h1 class="text-3xl font-bold text-gray-900 mb-6">Create New Prompt</h1>
+<div class="container-medium section-spacing">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="heading-2 mb-2">Create New Prompt</h1>
+            <p class="body-base text-text-secondary-light dark:text-text-secondary-dark">Share your creative prompt with the community</p>
+        </div>
 
-    <div class="bg-white rounded-lg shadow-sm border p-6">
-        <form method="post">
-            {% csrf_token %}
+        <div class="card">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
 
-            <div class="mb-4">
-                <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ form.title.label }}
-                </label>
-                {{ form.title }}
-                {% if form.title.errors %}
-                <div class="mt-1 text-sm text-red-600">
-                    {{ form.title.errors }}
+                <div>
+                    <label for="{{ form.title.id_for_label }}" class="form-label">
+                        {{ form.title.label }}
+                    </label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.title.errors }}
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
-            </div>
 
-            <div class="mb-4">
-                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ form.description.label }}
-                </label>
-                {{ form.description }}
-                {% if form.description.errors %}
-                <div class="mt-1 text-sm text-red-600">
-                    {{ form.description.errors }}
+                <div>
+                    <label for="{{ form.description.id_for_label }}" class="form-label">
+                        {{ form.description.label }}
+                    </label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.description.errors }}
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
-            </div>
 
-            <div class="mb-4">
-                <label for="{{ form.content.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ form.content.label }}
-                </label>
-                {{ form.content }}
-                {% if form.content.errors %}
-                <div class="mt-1 text-sm text-red-600">
-                    {{ form.content.errors }}
+                <div>
+                    <label for="{{ form.use_case.id_for_label }}" class="form-label">
+                        Best for / Use case
+                    </label>
+                    {{ form.use_case }}
+                    {% if form.use_case.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.use_case.errors }}
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
-            </div>
 
-            <div class="mb-4">
-                <label for="{{ form.categories.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ form.categories.label }}
-                </label>
-                {{ form.categories }}
-                {% if form.categories.errors %}
-                <div class="mt-1 text-sm text-red-600">
-                    {{ form.categories.errors }}
+                <div>
+                    <label for="{{ form.content.id_for_label }}" class="form-label">
+                        {{ form.content.label }}
+                    </label>
+                    {{ form.content }}
+                    {% if form.content.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.content.errors }}
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
-            </div>
 
-            <div class="mb-6">
-                <label for="{{ form.tags.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ form.tags.label }}
-                </label>
-                {{ form.tags }}
-                {% if form.tags.errors %}
-                <div class="mt-1 text-sm text-red-600">
-                    {{ form.tags.errors }}
+                <div>
+                    <label for="{{ form.categories.id_for_label }}" class="form-label">
+                        {{ form.categories.label }}
+                    </label>
+                    {{ form.categories }}
+                    {% if form.categories.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.categories.errors }}
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
-                <p class="mt-1 text-sm text-gray-500">{{ form.tags.help_text }}</p>
-            </div>
 
-            <div class="flex items-center justify-end space-x-4">
-                <a href="{% url 'prompt_list' %}" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">
-                    Cancel
-                </a>
-                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-                    Create Prompt
-                </button>
-            </div>
-        </form>
+                <div>
+                    <label for="{{ form.tags.id_for_label }}" class="form-label">
+                        {{ form.tags.label }}
+                    </label>
+                    {{ form.tags }}
+                    {% if form.tags.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {{ form.tags.errors }}
+                    </div>
+                    {% endif %}
+                    <p class="form-help">{{ form.tags.help_text }}</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:justify-end sm:space-x-4 space-y-4 sm:space-y-0">
+                    <a href="{% url 'prompt_list' %}" class="btn-secondary">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn-primary">
+                        Create Prompt
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 {% endblock %}
